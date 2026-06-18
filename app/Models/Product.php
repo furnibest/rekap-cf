@@ -13,6 +13,7 @@ class Product extends Model
         'category_id',
         'kode',
         'nama',
+        'ukuran',
         'harga',
         'stok',
         'deskripsi',
@@ -27,8 +28,5 @@ class Product extends Model
         return $this->belongsTo(Category::class);
     }
 
-    public function penjualanDetails()
-    {
-        return $this->hasMany(PenjualanDetail::class);
-    }
+
 }

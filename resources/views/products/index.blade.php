@@ -10,7 +10,7 @@
 
 <form class="row g-2 mb-3" method="GET">
     <div class="col-md-4">
-        <input type="text" name="search" class="form-control" placeholder="Cari nama/kode produk..." value="{{ request('search') }}">
+        <input type="text" name="search" class="form-control" placeholder="Cari kode/nama/ukuran..." value="{{ request('search') }}">
     </div>
     <div class="col-auto">
         <button class="btn btn-outline-secondary">Cari</button>
@@ -21,18 +21,24 @@
     <div class="card-body p-0">
         <div class="table-responsive">
             <table class="table table-hover mb-0">
-                <thead><tr><th>No</th><th>Kode</th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Aksi</th></tr></thead>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Kode Produk</th>
+                        <th>Nama Produk</th>
+                        <th>Ukuran</th>
+                        <th>Harga</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
                 <tbody>
                     @forelse($products as $i => $product)
                     <tr>
                         <td>{{ $products->firstItem() + $i }}</td>
-                        <td>{{ $product->kode }}</td>
+                        <td><span class="badge bg-light text-dark border">{{ $product->kode }}</span></td>
                         <td>{{ $product->nama }}</td>
-                        <td>{{ $product->category->nama }}</td>
+                        <td>{{ $product->ukuran ?? '-' }}</td>
                         <td>Rp {{ number_format($product->harga, 0, ',', '.') }}</td>
-                        <td>
-                            <span class="badge {{ $product->stok <= 5 ? 'bg-danger' : 'bg-success' }}">{{ $product->stok }}</span>
-                        </td>
                         <td>
                             <a href="{{ route('products.edit', $product) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
                             <form action="{{ route('products.destroy', $product) }}" method="POST" class="d-inline" onsubmit="return confirm('Hapus produk ini?')">
@@ -42,7 +48,7 @@
                         </td>
                     </tr>
                     @empty
-                    <tr><td colspan="7" class="text-center text-muted py-4">Belum ada produk</td></tr>
+                    <tr><td colspan="6" class="text-center text-muted py-4">Belum ada produk</td></tr>
                     @endforelse
                 </tbody>
             </table>

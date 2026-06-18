@@ -288,6 +288,12 @@
             </a>
         </li>
 
+        <li>
+            <a class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}" href="{{ route('products.index') }}">
+                <i class="bi bi-box-seam"></i> Produk
+            </a>
+        </li>
+
         <li class="nav-label">Keuangan</li>
         <li>
             <a class="nav-link {{ request()->routeIs('admin-keuangan.*') ? 'active' : '' }}" href="{{ route('admin-keuangan.index') }}">
