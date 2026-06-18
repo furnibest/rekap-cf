@@ -65,10 +65,6 @@ class ProductController extends Controller
 
     public function destroy(Product $product)
     {
-        if ($product->penjualanDetails()->count() > 0) {
-            return back()->with('error', 'Produk tidak dapat dihapus karena sudah memiliki riwayat penjualan.');
-        }
-
         $product->delete();
 
         return redirect()->route('products.index')->with('success', 'Produk berhasil dihapus.');
