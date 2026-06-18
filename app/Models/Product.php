@@ -13,6 +13,7 @@ class Product extends Model
         'category_id',
         'kode',
         'nama',
+        'ukuran',
         'harga',
         'stok',
         'deskripsi',

@@ -8,6 +8,7 @@ use App\Http\Controllers\AdminKeuanganController;
 use App\Http\Controllers\KasController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\FakturPdfController;
+use App\Http\Controllers\ProductController;
 
 Route::redirect('/', '/dashboard');
 
@@ -35,6 +36,9 @@ Route::middleware('auth')->group(function () {
     // Laporan
     Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
     Route::get('/laporan/pdf', [LaporanController::class, 'pdf'])->name('laporan.pdf');
+
+    // Produk
+    Route::resource('products', ProductController::class)->except(['show']);
 
 });
 
